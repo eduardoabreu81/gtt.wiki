@@ -3,6 +3,38 @@
 Ideas and known gaps, roughly in order. Suggestions are welcome in the
 [issues](https://github.com/eduardoabreu81/gtt/issues).
 
+## Desktop app (in progress)
+
+GTT as an app, so following where the tokens go no longer needs a terminal or `gtt serve`. The `pip` version stays
+as it is: same engine, same dashboard, same `~/.gtt` database, so both can be installed side by side.
+
+- **Status engine** (`gtt status`, `GET /api/status`): heat, 0–5 stars of spend against your own normal (burn rate,
+  a prompt in your top 5%/1%, a large cached context paid again; each fades one star every 15 min), the most
+  expensive prompts of the last 5 h with the reason, split by project and model, and plan % with a forecast as a
+  bonus. *Done in the `status-heat` branch.* Still to add: a 20-minute timeline of spend and heat, a link that opens
+  the dashboard on one prompt, and a random port and token for `gtt serve` so the app never clashes with a web
+  instance.
+- **App** (Tauri; Windows first, then macOS and Linux), three views:
+  - *HUD*: a small always-on-top corner window (on by default, can be turned off): stars, the tools in use (the one
+    driving the stars in red), the current prompt's cost and the 5 h total, the model and context, the latest
+    offense. The tray icon shows the stars; from three stars it flashes and sends a system notification.
+  - *Panel* (~420×640, opens from the HUD or the tray): active offenses, the 5 h timeline, where it went (prompts
+    with tags; a click opens the dashboard on that prompt), project and model split, plan % in the footer.
+  - *Main window*: the current dashboard, inside the app.
+  - The engine is the Python code frozen with PyInstaller and started by the app as a sidecar on a local port;
+    background sync replaces `gtt schedule`. First run shows the tools found and offers the Claude Code mod and hook.
+- **Updates:** a tag `vX.Y.Z` builds the app on the three systems in GitHub Actions and attaches the installers and
+  a signed `latest.json` to the release. The app checks it at start and every 6 h, shows the release notes, and
+  installs on request or silently (setting); beta channel for pre-releases. One version for the Python package, the
+  app and the engine. AppImage updates itself; `.deb` only notifies. The `pip` version prints a notice when PyPI has
+  a newer one.
+- **Installers:** Windows NSIS with GTT artwork, English and Portuguese, per-user without admin, options to start
+  with Windows and add a desktop shortcut, an uninstaller that asks whether to keep `~/.gtt`; `.msi` for companies.
+  macOS universal `.dmg` with a drag-to-Applications background. Linux `.AppImage`, `.deb`, `.rpm`. SHA256 sums and
+  release notes on every release.
+- **Later:** code signing (SignPath Foundation for Windows if the project qualifies, Apple notarization for macOS),
+  winget and Homebrew cask.
+
 ## Next
 
 - **Prices for newer models** without a built-in price yet (newer GPT, Grok and Gemini Flash versions), and keeping
