@@ -30,4 +30,3 @@ gtt           # import your tools' logs and open the dashboard
 - [Privacy and Data](https://github.com/eduardoabreu81/gtt/wiki/Privacy-and-Data)
 - [Troubleshooting](https://github.com/eduardoabreu81/gtt/wiki/Troubleshooting)
 - [Development](https://github.com/eduardoabreu81/gtt/wiki/Development): tests, fixtures, screenshots, releases.
-- [Roadmap](https://github.com/eduardoabreu81/gtt/wiki/Roadmap)

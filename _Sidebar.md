@@ -17,6 +17,5 @@
 - [Privacy and Data](https://github.com/eduardoabreu81/gtt/wiki/Privacy-and-Data)
 - [Troubleshooting](https://github.com/eduardoabreu81/gtt/wiki/Troubleshooting)
 - [Development](https://github.com/eduardoabreu81/gtt/wiki/Development)
-- [Roadmap](https://github.com/eduardoabreu81/gtt/wiki/Roadmap)
 
 [Repository](https://github.com/eduardoabreu81/gtt) · [PyPI](https://pypi.org/project/gtt/) · [Issues](https://github.com/eduardoabreu81/gtt/issues)
